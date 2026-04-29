@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Income Starter Guide by NS Family — Make Your First $1,000 with AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1a1a1a;
+            --accent: #7c3aed;
+            --accent-light: #a78bfa;
+            --accent-glow: rgba(124, 58, 237, 0.3);
+            --green: #10b981;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a3a3a3;
+            --text-muted: #737373;
+            --border: #262626;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        /* HERO */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.15);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            color: var(--accent-light);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-light), #c084fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-price {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 16px;
+        }
+
+        .price-old {
+            font-size: 18px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-right: 12px;
+        }
+
+        .price-new {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--green);
+        }
+
+        .price-note {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #9333ea);
+            color: white;
+            padding: 18px 48px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 60px var(--accent-glow);
+        }
+
+        .cta-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SOCIAL PROOF */
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .proof-item {
+            text-align: center;
+        }
+
+        .proof-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-light);
+        }
+
+        .proof-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* PAIN SECTION */
+        .pain-section {
+            padding: 60px 0;
+        }
+
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .pain-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .pain-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 40px 1fr;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .pain-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .pain-left {
+            color: var(--red);
+        }
+
+        .pain-arrow {
+            text-align: center;
+            font-size: 24px;
+            color: var(--text-muted);
+        }
+
+        .pain-right {
+            color: var(--green);
+        }
+
+        .pain-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+            opacity: 0.7;
+        }
+
+        .pain-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* WHAT'S INSIDE */
+        .modules-section {
+            padding: 60px 0;
+        }
+
+        .module-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .module-card:hover {
+            border-color: rgba(124, 58, 237, 0.3);
+            background: var(--bg-card-hover);
+        }
+
+        .module-number {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .module-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* BONUSES */
+        .bonus-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(147, 51, 234, 0.05));
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 12px;
+        }
+
+        .bonus-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .bonus-value {
+            font-size: 14px;
+            color: var(--orange);
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+
+        /* FAQ */
+        .faq-section {
+            padding: 60px 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+        }
+
+        .faq-q {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .faq-a {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .final-cta p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .urgency {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--red);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent-light); }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 0;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), #e879f9);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: white;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .brand-name span {
+            color: var(--accent-light);
+        }
+
+        .navbar-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #9333ea);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .navbar-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="brand">
+            <div class="brand-icon">NS</div>
+            <div class="brand-name">NS <span>Family</span></div>
+        </a>
+        <a href="#" class="navbar-cta" onclick="startPayment(); return false;">Buy — 349 UAH</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top: 120px;">
+    <div class="container">
+        <div class="badge">NS Family Presents — 2026 Edition</div>
+        <h1>Make Your First <span class="highlight">$1,000 with AI</span><br>in the Next 7 Days</h1>
+        <p class="subtitle">The step-by-step system for complete beginners. No skills required. No audience needed. No budget necessary. Just AI + action.</p>
+
+        <div class="hero-price">
+            <span class="price-old">699 UAH</span>
+            <span class="price-new">349 UAH</span>
+            <div class="price-note">Launch price — increases to 549 UAH after first 100 copies</div>
+        </div>
+
+        <a href="#" class="cta-button" onclick="startPayment(); return false;">GET INSTANT ACCESS</a>
+        <div class="cta-sub">Instant PDF download after payment. Visa / Mastercard / Apple Pay / Google Pay.</div>
+    </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="container">
+    <div class="social-proof">
+        <div class="proof-item">
+            <div class="proof-number">2,400+</div>
+            <div class="proof-label">Copies sold</div>
+        </div>
+        <div class="proof-item">
+            <div class="proof-number">50+</div>
+            <div class="proof-label">AI product ideas inside</div>
+        </div>
+        <div class="proof-item">
+            <div class="proof-number">7 days</div>
+            <div class="proof-label">From zero to first sale</div>
+        </div>
+        <div class="proof-item">
+            <div class="proof-number">4.8/5</div>
+            <div class="proof-label">Average rating</div>
+        </div>
+    </div>
+</div>
+
+<!-- PAIN → SOLUTION -->
+<section class="pain-section">
+    <div class="container">
+        <div class="section-label">Sound familiar?</div>
+        <h2 class="section-title">You've watched 100 YouTube videos about "making money with AI." <br>You've made exactly $0.</h2>
+
+        <div class="pain-grid">
+            <div class="pain-card">
+                <div class="pain-left">
+                    <div class="pain-label">Pain</div>
+                    <div class="pain-text">"I have no skills — can't write, design, or code"</div>
+                </div>
+                <div class="pain-arrow">&#8594;</div>
+                <div class="pain-right">
+                    <div class="pain-label">Solution</div>
+                    <div class="pain-text">AI IS your skill. You learn to prompt, it does the work.</div>
+                </div>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-left">
+                    <div class="pain-label">Pain</div>
+                    <div class="pain-text">"I don't know what to sell"</div>
+                </div>
+                <div class="pain-arrow">&#8594;</div>
+                <div class="pain-right">
+                    <div class="pain-label">Solution</div>
+                    <div class="pain-text">50 proven product ideas inside. Pick one. Build it today.</div>
+                </div>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-left">
+                    <div class="pain-label">Pain</div>
+                    <div class="pain-text">"I have no audience and no money for ads"</div>
+                </div>
+                <div class="pain-arrow">&#8594;</div>
+                <div class="pain-right">
+                    <div class="pain-label">Solution</div>
+                    <div class="pain-text">Free traffic via TikTok/Reels. 7 video templates included.</div>
+                </div>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-left">
+                    <div class="pain-label">Pain</div>
+                    <div class="pain-text">"I've tried before and nothing worked"</div>
+                </div>
+                <div class="pain-arrow">&#8594;</div>
+                <div class="pain-right">
+                    <div class="pain-label">Solution</div>
+                    <div class="pain-text">7-day sprint: exact daily tasks. No guessing, just doing.</div>
+                </div>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-left">
+                    <div class="pain-label">Pain</div>
+                    <div class="pain-text">"$9 products won't make real money"</div>
+                </div>
+                <div class="pain-arrow">&#8594;</div>
+                <div class="pain-right">
+                    <div class="pain-label">Solution</div>
+                    <div class="pain-text">$9 to $999 scaling ladder. Start small, build empire.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="modules-section">
+    <div class="container">
+        <div class="section-label">What's inside</div>
+        <h2 class="section-title">7 Modules. 50+ Ideas. 1 Clear Path to Your First Dollar.</h2>
+
+        <div class="module-card">
+            <div class="module-number">Module 1</div>
+            <div class="module-title">The New Reality</div>
+            <div class="module-desc">Why AI erased the skills gap. What "no experience" means in 2026. The shift from talent to taste.</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">Module 2</div>
+            <div class="module-title">Find Your Money Niche in 15 Minutes</div>
+            <div class="module-desc">The 3-Circle Niche Test. Top 10 proven AI niches. The "Already Validated" shortcut so you never guess.</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">Module 3</div>
+            <div class="module-title">Your First Product (Today)</div>
+            <div class="module-desc">The 2-Hour Product System. Exact prompts to generate content. Design templates. Store setup in 15 minutes.</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">Module 4</div>
+            <div class="module-title">Free Traffic Machine</div>
+            <div class="module-desc">7 viral video templates. Posting schedule. Hook formulas. "Link in bio" optimization. Zero ad spend needed.</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">Module 5</div>
+            <div class="module-title">The $9 to $999 Scaling Ladder</div>
+            <div class="module-desc">How to turn a $9 PDF into a $199 course into a $999 coaching program. The math behind creator wealth.</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">Module 6</div>
+            <div class="module-title">Automation & Passive Income</div>
+            <div class="module-desc">Email sequences that sell while you sleep. Content batching. The "record once, sell forever" model.</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">Module 7</div>
+            <div class="module-title">Your 7-Day Launch Sprint</div>
+            <div class="module-desc">Day-by-day action plan. No decisions needed. Just follow the checklist and launch by Day 7.</div>
+        </div>
+
+        <!-- BONUSES -->
+        <div style="margin-top: 40px;"></div>
+        <div class="section-label">Bonuses</div>
+        <h2 class="section-title" style="margin-bottom: 24px;">Included Free (Worth $97+)</h2>
+
+        <div class="bonus-card">
+            <div class="bonus-tag">BONUS #1</div>
+            <div class="module-title">50 Proven AI Product Ideas</div>
+            <div class="module-desc">Sorted by niche, with prices and difficulty level. Just pick and build.</div>
+            <div class="bonus-value">Value: $19</div>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bonus-tag">BONUS #2</div>
+            <div class="module-title">AI Prompt Vault (100+ Prompts)</div>
+            <div class="module-desc">Copy-paste prompts for product creation, content writing, video scripts, email sequences, and sales pages.</div>
+            <div class="bonus-value">Value: $29</div>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bonus-tag">BONUS #3</div>
+            <div class="module-title">7 TikTok Video Script Templates</div>
+            <div class="module-desc">Fill-in-the-blank scripts proven to drive traffic and sales. Record and post in under 10 minutes each.</div>
+            <div class="bonus-value">Value: $14</div>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bonus-tag">BONUS #4</div>
+            <div class="module-title">Product Description Swipe File</div>
+            <div class="module-desc">Gumroad/Stan listing templates that convert browsers into buyers. Tested across 500+ products.</div>
+            <div class="bonus-value">Value: $14</div>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bonus-tag">BONUS #5</div>
+            <div class="module-title">Lifetime Updates</div>
+            <div class="module-desc">AI moves fast. The guide is updated monthly with new tools, strategies, and product ideas. Buy once, get every update free.</div>
+            <div class="bonus-value">Value: priceless</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="container">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Common Questions</h2>
+
+        <div class="faq-item">
+            <div class="faq-q">Do I need any technical skills?</div>
+            <div class="faq-a">No. If you can type a message and click "send," you have all the skills you need. The guide assumes zero technical background.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">Do I need to pay for AI tools?</div>
+            <div class="faq-a">No. Everything in this guide works with free versions of ChatGPT, Canva, and Gumroad. Paid tools are mentioned as optional upgrades.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">How fast can I make money?</div>
+            <div class="faq-a">The 7-day sprint is designed for your first sale within a week. Most students see their first sale between Day 4-10. Scaling to $1,000+ takes 30-60 days of consistent action.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">Is this just another "get rich quick" thing?</div>
+            <div class="faq-a">No. This is a "get to work and build something real" thing. There's no magic. You will create a product, post content, and sell. The AI just makes each step 10x faster.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">What if I'm not in the US?</div>
+            <div class="faq-a">The strategies work globally. Gumroad pays to 130+ countries. TikTok works everywhere. Your customers are online regardless of your location.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">Is there a full course coming?</div>
+            <div class="faq-a">Yes. The AI Income Mastery Course (video training + community + coaching) launches soon. This guide buyers get an exclusive discount and early access.</div>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+    <div class="container">
+        <div class="urgency">Launch price: 349 UAH (regular 699 UAH) — 100 copies at this price</div>
+        <h2>Stop Watching. Start Building.</h2>
+        <p>The AI wave won't wait. The people making money right now started when they didn't feel ready. Just like you.</p>
+
+        <div class="hero-price" style="position: relative;">
+            <span class="price-old">699 UAH</span>
+            <span class="price-new">349 UAH</span>
+        </div>
+
+        <a href="#" class="cta-button" style="position: relative;" onclick="startPayment(); return false;">GET THE GUIDE NOW</a>
+        <div class="cta-sub" style="position: relative;">Instant PDF download after payment. All bonuses included.</div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 NS Family. All rights reserved.</p>
+        <p style="margin-top: 8px;">
+            <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+            <a href="#">Terms of Service</a> &nbsp;|&nbsp;
+            <a href="#">Contact</a>
+        </p>
+        <p style="margin-top: 8px;">This product contains educational information. Results vary based on individual effort and action.</p>
+    </div>
+</footer>
+
+<!-- WayForPay Widget -->
+<script src="https://secure.wayforpay.com/server/pay-widget.js"></script>
+<script>
+    async function startPayment() {
+        // Get payment data from our server
+        const res = await fetch('/api/create-payment');
+        const data = await res.json();
+
+        const wayforpay = new Wayforpay();
+
+        wayforpay.run(
+            {
+                merchantAccount: data.merchantAccount,
+                merchantDomainName: data.merchantDomainName,
+                merchantSignature: data.merchantSignature,
+                orderReference: data.orderReference,
+                orderDate: data.orderDate,
+                amount: data.amount,
+                currency: data.currency,
+                productName: data.productName,
+                productCount: data.productCount,
+                productPrice: data.productPrice,
+                returnUrl: data.returnUrl,
+                serviceUrl: data.serviceUrl,
+            },
+            function onApproved(response) {
+                // Payment approved — redirect to thank-you
+                window.location.href = '/thank-you?order=' + data.orderReference;
+            },
+            function onDeclined(response) {
+                alert('Payment declined. Please try again or use a different card.');
+            },
+            function onPending(response) {
+                // Redirect anyway — thank-you page will poll for status
+                window.location.href = '/thank-you?order=' + data.orderReference;
+            }
+        );
+    }
+</script>
+
+</body>
+</html>

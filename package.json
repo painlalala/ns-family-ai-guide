@@ -1,0 +1,13 @@
+{
+  "name": "ns-family-ai-income-guide",
+  "version": "1.0.0",
+  "description": "AI Income Starter Guide by NS Family — landing + payment + auto-delivery",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
