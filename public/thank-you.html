@@ -214,7 +214,7 @@
 
 <script>
     const params = new URLSearchParams(window.location.search);
-    const orderId = params.get('order');
+    const source = params.get('source');
 
     const stateChecking = document.getElementById('state-checking');
     const statePaid = document.getElementById('state-paid');
@@ -222,10 +222,7 @@
     const downloadLink = document.getElementById('download-link');
     const orderDisplay = document.getElementById('order-display');
 
-    if (orderDisplay) orderDisplay.textContent = orderId || 'N/A';
-
-    let attempts = 0;
-    const MAX_ATTEMPTS = 20;
+    if (orderDisplay) orderDisplay.textContent = source || 'N/A';
 
     function showState(state) {
         stateChecking.style.display = 'none';
@@ -235,13 +232,13 @@
     }
 
     async function checkStatus() {
-        if (!orderId) {
+        if (!source) {
             showState(stateWaiting);
             return;
         }
 
         try {
-            const res = await fetch(`/api/verify-payment?order=${orderId}`);
+            const res = await fetch(`/api/verify-payment?source=${source}`);
             const data = await res.json();
 
             if (data.status === 'paid' && data.downloadUrl) {
@@ -250,23 +247,12 @@
                 return;
             }
 
-            attempts++;
-            if (attempts < MAX_ATTEMPTS) {
-                setTimeout(checkStatus, 3000);
-            } else {
-                showState(stateWaiting);
-            }
+            showState(stateWaiting);
         } catch (err) {
-            attempts++;
-            if (attempts < MAX_ATTEMPTS) {
-                setTimeout(checkStatus, 3000);
-            } else {
-                showState(stateWaiting);
-            }
+            showState(stateWaiting);
         }
     }
 
-    // Start checking
     checkStatus();
 </script>
 

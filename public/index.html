@@ -739,43 +739,27 @@
     </div>
 </footer>
 
-<!-- WayForPay Widget -->
-<script src="https://secure.wayforpay.com/server/pay-widget.js"></script>
+<!-- Paddle -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
-    async function startPayment() {
-        // Get payment data from our server
-        const res = await fetch('/api/create-payment');
-        const data = await res.json();
+    Paddle.Initialize({
+        token: 'test_2b0a3cfe42efc1e328e8481dc18',
+        environment: 'sandbox'
+    });
 
-        const wayforpay = new Wayforpay();
-
-        wayforpay.run(
-            {
-                merchantAccount: data.merchantAccount,
-                merchantDomainName: data.merchantDomainName,
-                merchantSignature: data.merchantSignature,
-                orderReference: data.orderReference,
-                orderDate: data.orderDate,
-                amount: data.amount,
-                currency: data.currency,
-                productName: data.productName,
-                productCount: data.productCount,
-                productPrice: data.productPrice,
-                returnUrl: data.returnUrl,
-                serviceUrl: data.serviceUrl,
+    function startPayment() {
+        Paddle.Checkout.open({
+            items: [{ priceId: 'pri_01jt6yctjnhpjcv0s7gs02g5pv', quantity: 1 }],
+            customData: {
+                product: 'ai-income-starter-guide'
             },
-            function onApproved(response) {
-                // Payment approved — redirect to thank-you
-                window.location.href = '/thank-you?order=' + data.orderReference;
-            },
-            function onDeclined(response) {
-                alert('Payment declined. Please try again or use a different card.');
-            },
-            function onPending(response) {
-                // Redirect anyway — thank-you page will poll for status
-                window.location.href = '/thank-you?order=' + data.orderReference;
+            settings: {
+                successUrl: window.location.origin + '/thank-you?source=paddle',
+                allowLogout: false,
+                displayMode: 'overlay',
+                theme: 'dark'
             }
-        );
+        });
     }
 </script>
 
