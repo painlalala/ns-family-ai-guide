@@ -182,6 +182,18 @@ app.get('/thank-you', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'thank-you.html'));
 });
 
+app.get('/policy', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'policy.html'));
+});
+
+app.get('/service', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'service.html'));
+});
+
+app.get('/refund', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'refund.html'));
+});
+
 // ─── START (ignored on Vercel, used for local dev) ───────
 if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
     const PORT = process.env.PORT || 3000;

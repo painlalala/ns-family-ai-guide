@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        width: 600px;
+        height: 600px;
+        overflow: hidden;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .thumb {
+        width: 600px;
+        height: 600px;
+        background: #0a0a0a;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    /* Background grid */
+    .thumb::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+        background-size: 32px 32px;
+        z-index: 0;
+    }
+
+    .glow-1 {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, transparent 70%);
+        top: -80px;
+        right: -80px;
+        z-index: 0;
+    }
+
+    .glow-2 {
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, rgba(232, 121, 249, 0.15) 0%, transparent 70%);
+        bottom: -80px;
+        left: -60px;
+        z-index: 0;
+    }
+
+    .inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 40px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 28px;
+    }
+
+    .brand-icon {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #7c3aed, #e879f9);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 14px;
+        color: white;
+    }
+
+    .brand-name {
+        font-size: 16px;
+        font-weight: 800;
+        color: #f5f5f5;
+    }
+
+    .brand-name span { color: #a78bfa; }
+
+    .icon-row {
+        font-size: 48px;
+        margin-bottom: 20px;
+        filter: grayscale(0.2);
+    }
+
+    .title {
+        font-size: 42px;
+        font-weight: 900;
+        color: #f5f5f5;
+        line-height: 1.1;
+        margin-bottom: 6px;
+    }
+
+    .title .highlight {
+        background: linear-gradient(135deg, #a78bfa, #c084fc, #e879f9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        color: #a3a3a3;
+        line-height: 1.5;
+        margin-bottom: 28px;
+        max-width: 420px;
+    }
+
+    .tags {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tag {
+        background: rgba(124, 58, 237, 0.12);
+        border: 1px solid rgba(124, 58, 237, 0.25);
+        color: #c4b5fd;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .tag-green {
+        background: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.25);
+        color: #6ee7b7;
+    }
+
+    .tag-orange {
+        background: rgba(245, 158, 11, 0.1);
+        border-color: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+    }
+
+    .price-tag {
+        background: linear-gradient(135deg, #7c3aed, #9333ea);
+        color: white;
+        padding: 10px 32px;
+        border-radius: 12px;
+        font-size: 24px;
+        font-weight: 800;
+        box-shadow: 0 0 30px rgba(124, 58, 237, 0.35);
+    }
+</style>
+</head>
+<body>
+<div class="thumb">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <div class="inner">
+        <div class="brand">
+            <div class="brand-icon">NS</div>
+            <div class="brand-name">NS <span>Family</span></div>
+        </div>
+
+        <div class="icon-row">&#9889;&#129302;&#128176;</div>
+
+        <div class="title">
+            AI Income<br>
+            <span class="highlight">Starter Guide</span>
+        </div>
+
+        <p class="subtitle">
+            Make your first money with AI.<br>
+            No skills. No budget. Just action.
+        </p>
+
+        <div class="tags">
+            <span class="tag">30 Product Ideas</span>
+            <span class="tag-green tag">Exact Prompts</span>
+            <span class="tag-orange tag">7-Day Sprint</span>
+        </div>
+
+        <div class="price-tag">349 UAH</div>
+    </div>
+</div>
+</body>
+</html>

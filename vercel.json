@@ -9,6 +9,9 @@
   "routes": [
     { "src": "/api/(.*)", "dest": "server.js" },
     { "src": "/thank-you", "dest": "server.js" },
+    { "src": "/policy", "dest": "server.js" },
+    { "src": "/service", "dest": "server.js" },
+    { "src": "/refund", "dest": "server.js" },
     { "src": "/(.*)", "dest": "server.js" }
   ]
 }
