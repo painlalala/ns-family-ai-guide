@@ -10,8 +10,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // ─── CONFIG ──────────────────────────────────────────────
 const CONFIG = {
-    paddleWebhookSecret: 'pdl_ntfset_01jt6z08x9f0mrv0j70twcsznh_hKdSxSy0bHNRLfJOaXHaQOGQFJnIQBit',
-    downloadSecret: 'nsfamily2026prod',
+    paddleToken: process.env.PADDLE_TOKEN,
+    paddlePriceId: process.env.PADDLE_PRICE_ID,
+    paddleWebhookSecret: process.env.PADDLE_WEBHOOK_SECRET,
+    downloadSecret: process.env.DOWNLOAD_SECRET || 'nsfamily2026prod',
     pdfFileName: 'AI-Income-Guide-NS-Family.pdf',
 };
 
@@ -60,6 +62,14 @@ function verifyPaddleSignature(rawBody, signature, secret) {
 }
 
 // ─── ROUTES ──────────────────────────────────────────────
+
+// Public config for Paddle frontend (token + priceId are safe to expose)
+app.get('/api/config', (req, res) => {
+    res.json({
+        token: CONFIG.paddleToken,
+        priceId: CONFIG.paddlePriceId,
+    });
+});
 
 // Paddle webhook — receives payment notifications
 app.post('/api/webhook', express.raw({ type: 'application/json' }), (req, res) => {

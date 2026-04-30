@@ -742,17 +742,18 @@
 <!-- Paddle -->
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
-    Paddle.Initialize({
-        token: 'test_2b0a3cfe42efc1e328e8481dc18',
-        environment: 'sandbox'
+    // Config loaded from server
+    let paddleCfg = null;
+
+    fetch('/api/config').then(r => r.json()).then(cfg => {
+        paddleCfg = cfg;
+        Paddle.Initialize({ token: cfg.token });
     });
 
     function startPayment() {
+        if (!paddleCfg) return;
         Paddle.Checkout.open({
-            items: [{ priceId: 'pri_01jt6yctjnhpjcv0s7gs02g5pv', quantity: 1 }],
-            customData: {
-                product: 'ai-income-starter-guide'
-            },
+            items: [{ priceId: paddleCfg.priceId, quantity: 1 }],
             settings: {
                 successUrl: window.location.origin + '/thank-you?source=paddle',
                 allowLogout: false,
